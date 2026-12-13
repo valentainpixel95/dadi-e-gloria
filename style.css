@@ -116,6 +116,7 @@ main section h2 {
     grid-template-columns: 1fr 1.4fr;
     gap: var(--spazio);
     align-items: start;
+    align-content: start;   
 }
 
 /* il titolo occupa entrambe le colonne */
