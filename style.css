@@ -1,0 +1,432 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+ul { 
+    list-style: none; 
+}
+
+button, input { 
+    font: inherit; 
+}
+
+:root {
+    --sfondo: #1D1D1D;
+    --card: #292929;
+    --bordo: #414141;
+    --testo: #ECEAE5;
+    --testo-attenuato: #AAA69E;
+    --accento: #C9A24A;
+    --ombra: 0 6px 18px rgba(0, 0, 0, 0.4);
+
+    /* misure */
+    --spazio: 1rem;
+    --raggio: 12px;
+
+    /* font */
+    --font-titoli: 'Poppins', sans-serif;
+    --font-testo: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-testo);
+    background: var(--sfondo);
+    color: var(--testo);
+    line-height: 1.5;
+}
+
+img, svg {
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spazio);
+    padding: var(--spazio) calc(var(--spazio) * 2);
+    border-bottom: 1px solid var(--bordo);
+}
+
+.logo {
+    width: 3rem;
+    height: 3rem;
+}
+
+.titoli {
+    text-align: center;
+}
+
+h1 {
+    font-family: var(--font-titoli);
+    font-size: clamp(1.5rem, 6vw, 2rem);   /* cresce con lo schermo, tra un minimo e un massimo */
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accento);
+}
+
+.titoli p {
+    color: var(--testo-attenuato);
+    font-size: 0.95rem;
+}
+
+
+/* ---------- MAIN ---------- */
+main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));  /* due colonne uguali, che possono restringersi */
+    gap: calc(var(--spazio) * 1.5);
+    max-width: 70rem;                    /* non si allarga troppo sugli schermi grandi */
+    margin: 0 auto;                      /* centra il contenuto */
+    padding: calc(var(--spazio) * 1.5) var(--spazio);
+}
+
+
+.storico {
+    grid-column: 1 / -1;
+}
+
+
+/* ---------- CARD ---------- */
+main section {
+    background: var(--card);
+    border: 1px solid var(--bordo);
+    border-radius: var(--raggio);
+    padding: calc(var(--spazio) * 1.5);
+    box-shadow: var(--ombra);
+}
+
+main section h2 {
+    font-family: var(--font-titoli);
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--spazio);
+}
+
+
+/* ---------- CARD TIRADADI: organizzazione interna ---------- */
+.dadi {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--spazio);
+    align-items: start;
+    align-content: start;   
+}
+
+/* il titolo occupa entrambe le colonne */
+.dadi h2 {
+    grid-column: 1 / -1;
+}
+
+/* i sei dadi in una griglia 3 x 2 */
+.tipi-dadi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: var(--spazio);
+}
+
+.scelta-dadi h3 {
+    font-size: 1rem;
+    color: var(--testo-attenuato);
+    margin-bottom: 0.5rem;
+}
+
+/* vassoio e pulsanti impilati */
+.area-lancio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#vassoio {
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-inline: auto;    /* centrato quando ha spazio ai lati */
+}
+
+#numero-dado {
+    fill: var(--accento);
+    font-family: var(--font-titoli);
+}
+
+
+/* ---------- BOTTONI ---------- */
+button {
+    background: var(--card);
+    color: var(--testo);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+button.selezionato {
+    border-color: var(--accento);
+    color: var(--accento);
+}
+
+/* effetto hover solo dove c'è un mouse */
+@media (hover: hover) {
+    button:hover {
+        border-color: var(--accento);
+        color: var(--accento);
+    }
+}
+
+
+/* ---------- CARD GIOCATORI ---------- */
+
+.giocatori h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* form */
+#form-giocatore {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#form-giocatore label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--testo-attenuato);
+}
+
+#nome-giocatore {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: #1D1D1D;
+    color: var(--testo);
+    border: 1px solid var(--bordo);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#nome-giocatore::placeholder {
+    color: #777;
+}
+
+#nome-giocatore:focus {
+    border-color: var(--accento);
+    box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.12);
+}
+
+/* selezione avatar */
+.scelta-avatar {
+    min-width: 0;           /* i fieldset di base non si restringono */
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+
+.scelta-avatar legend {
+    color: var(--testo-attenuato);
+    font-size: 0.85rem;
+    padding: 0 0.4rem;
+}
+
+/* pulsante aggiungi */
+#form-giocatore button[type="submit"] {
+    background: var(--accento);
+    color: #1D1D1D;
+    border: 1px solid var(--accento);
+    border-radius: 9px;
+    padding: 0.8rem;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+@media (hover: hover) {
+    #form-giocatore button[type="submit"]:hover {
+        background: #DDB85F;
+        transform: translateY(-2px);
+    }
+}
+
+/* lista giocatori */
+#giocatori-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* scheda singolo giocatore */
+.giocatore {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem;
+    background: #1D1D1D;
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+}
+
+/* avatar */
+.avatar {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;         /* l'avatar non si schiaccia */
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--card);
+    border: 2px solid var(--accento);
+}
+
+/* nome e punteggio */
+.info {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;        /* se non c'è posto, i controlli vanno a capo */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nome {
+    font-weight: 600;
+    color: var(--testo);
+    overflow-wrap: anywhere;  /* i nomi lunghi vanno a capo */
+}
+
+/* controlli punteggio */
+.controlli {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.controlli button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--bordo);
+    background: var(--card);
+    color: var(--accento);
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+}
+
+@media (hover: hover) {
+    .controlli button:hover {
+        background: var(--accento);
+        color: #1D1D1D;
+        border-color: var(--accento);
+    }
+}
+
+.punti {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--testo);
+}
+
+/* ---------- ROBA PER JAVASCRIPT ---------- */
+
+/* pulsanti di categorie e avatar */
+#categorie-avatar,
+#avatar-disponibili,
+#chi-tira {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#categorie-avatar {
+    margin-bottom: 0.75rem;
+}
+
+#avatar-disponibili button {
+    padding: 0.25rem;
+}
+
+#lista-storico li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--bordo);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* ==========================================================
+   SCHERMI PIÙ PICCOLI
+   ========================================================== */
+
+/* finestre medie (fino a 1000px) */
+@media (max-width: 62.5em) {
+    .dadi {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* tablet in verticale (fino a 800px) */
+@media (max-width: 50em) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* telefono (fino a 480px) */
+@media (max-width: 30em) {
+    header {
+        padding: var(--spazio);
+    }
+
+    main {
+        gap: var(--spazio);
+        padding: var(--spazio) 0.5rem;
+    }
+
+    main section {
+        padding: var(--spazio);
+    }
+
+    .scelta-avatar {
+        padding: 0.75rem;
+    }
+
+    .giocatore {
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+}
+
+/* schermi touch */
+@media (pointer: coarse) {
+    button {
+        min-height: 2.75rem;
+    }
+
+    .controlli button {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .controlli {
+        gap: 0.4rem;
+    }
+}
